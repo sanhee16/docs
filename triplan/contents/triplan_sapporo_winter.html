@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>눈이 내리면, 삿포로 | 트라이플랜</title>
+<style>
+:root{
+  --bg:#eef3fb;
+  --paper:#f8fbff;
+  --white:#ffffff;
+  --ink:#22324d;
+  --sub:#60708b;
+  --line:#d9e3f2;
+  --sky:#dfeafb;
+  --sky-deep:#8ca9d8;
+  --lav:#ebe6fb;
+  --lav-deep:#7a69b8;
+  --ice:#f2f6fd;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;
+  line-height:1.78;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+main{
+  max-width:780px;
+  margin:auto;
+  background:var(--paper);
+  padding:22px 22px 56px;
+}
+header{
+  text-align:right;
+  font-size:11px;
+  color:var(--sub);
+  margin-bottom:22px;
+}
+article{font-size:16px}
+.hero{
+  background:var(--white);
+  border:1px solid #e4ebf6;
+  border-radius:30px;
+  padding:24px;
+  box-shadow:12px 12px 28px rgba(171,189,219,.20), -8px -8px 18px rgba(255,255,255,.9);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:18px;
+  align-items:center;
+}
+.eyebrow,.index{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--lav-deep);
+}
+.title-row{display:flex; align-items:flex-start; gap:14px}
+h1{
+  font-size:clamp(32px,8vw,52px);
+  line-height:1.14;
+  letter-spacing:-2px;
+  margin:16px 0 14px;
+}
+h1 span{color:#5b6fae}
+h2{
+  font-size:28px;
+  line-height:1.3;
+  letter-spacing:-1px;
+  margin:8px 0 16px;
+}
+h3{
+  font-size:18px;
+  line-height:1.45;
+  margin:0 0 6px;
+}
+p{margin:8px 0 14px}
+small,.note{font-size:12px;color:var(--sub)}
+section{margin-top:46px}
+.hero-copy strong{font-size:18px}
+.hero-copy p:last-child{margin-bottom:0}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:16px;
+}
+.stat{
+  background:var(--ice);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px 14px;
+}
+.stat small{display:block;margin-bottom:3px}
+.stat strong{font-size:15px}
+.intro-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:18px;
+}
+.panel{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:8px 8px 22px rgba(167,182,211,.12), -5px -5px 12px rgba(255,255,255,.82);
+}
+.softbox{
+  background:#f2f6fe;
+  border:1px solid #dfe8f6;
+  border-radius:20px;
+  padding:16px;
+}
+.pill{display:inline-block;background:var(--lav);color:var(--lav-deep);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.weather-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.weather-item{
+  background:#fbfdff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:16px 14px;
+  text-align:center;
+}
+.num{display:block;font-weight:800;letter-spacing:-1px;color:var(--lav-deep)}
+.weather-item .num{font-size:26px; margin:4px 0}
+.bar{height:8px;border-radius:20px;background:#e7edf8;overflow:hidden;margin:12px 6px 7px}
+.bar b{display:block;height:100%;background:#9fb7e7;border-radius:20px}
+.season-note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.mini-note{background:#f8faff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.event-list .row,
+.cost,
+.day-row,
+.info-row{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.event-list .row:last-child,.cost:last-child,.day-row:last-child,.info-row:last-child{border-bottom:0}
+.date{font-weight:800;color:var(--lav-deep);line-height:1.45}
+.goodbad{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.goodbad .panel{padding:18px}
+.goodbad ul,.split ul,.editorial-list{margin:8px 0 0;padding-left:18px}
+.editorial-list li{margin:8px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.subtle-title{font-size:14px;font-weight:800;color:#4d5f81;margin-bottom:8px}
+.place-list .info-row strong{display:block;margin-bottom:4px}
+.cost{grid-template-columns:1fr auto;font-size:14px}
+.cost strong{white-space:nowrap}
+.quote{
+  background:linear-gradient(180deg,#f7f9fe,#f1f4fb);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px;
+  color:#40506d;
+}
+.sources a{color:var(--lav-deep);text-decoration:underline;text-underline-offset:3px}
+.sources li{margin:8px 0;font-size:13px}
+.footer{margin-top:36px;text-align:center;font-size:12px;color:var(--sub)}
+@media(max-width:640px){
+  .hero-grid,.intro-wrap,.goodbad,.split{grid-template-columns:1fr}
+  .weather-grid,.season-note,.stats{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+  main{padding:16px 14px 40px}
+  .hero,.panel{padding:16px}
+  .event-list .row,.day-row,.info-row{grid-template-columns:92px 1fr;gap:10px}
+}
+
+.budget-summary{padding:20px 0;border-top:2px solid #7a69b8;border-bottom:1px solid var(--line);margin-bottom:18px}.budget-summary .num{font-size:clamp(32px,8vw,44px)}.budget-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.budget-styles>div{background:#ebe6fb;border-radius:14px;padding:12px}.budget-styles>div:nth-child(2){background:#dfeafb}.budget-styles>div:nth-child(3){background:#e4e7f3}.budget-styles strong{display:block;font-size:17px;color:var(--ink)}.budget-styles p{font-size:12px;margin:5px 0 0}@media(max-width:450px){.budget-styles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>트라이플랜 - 여행 준비 가이드</header>
+  <article>
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">WINTER EDITION / HOKKAIDO</div>
+          <h1>눈이 내리면,<br><span>삿포로</span></h1>
+          <p><strong>하얀 거리와 따뜻한 온천, 겨울에만 만나는 홋카이도.</strong></p>
+          <p>눈 덮인 도시를 걷다가 따끈한 수프카레 한 그릇! 겨울의 낭만을 제대로 느끼고 싶다면 삿포로는 정말 매력적인 선택이에요. 설경, 온천, 미식, 축제가 한 번에 모여 있어 짧은 일정에도 만족도가 높은 편이에요.</p>
+          <small>작성일 2026.12.15</small>
+        </div>
+        
+      </div>
+      <div class="stats">
+        <div class="stat"><small>인천 직항</small><strong>약 2시간 30분</strong></div>
+        <div class="stat"><small>한국과 시차</small><strong>없음</strong></div>
+        <div class="stat"><small>추천 일정</small><strong>3박 4일~</strong></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="index">01 / FIRST LOOK</div>
+      <h2>삿포로 겨울 여행, 어떤 점이 매력적일까요?</h2>
+      <div class="intro-wrap">
+        <div>
+          <p>삿포로의 겨울은 도시 여행과 겨울 여행의 장점을 함께 가져갈 수 있다는 점이 커요. 지하철과 지하보행공간이 잘 갖춰져 있어 눈이 와도 비교적 이동이 편하고, 시내 관광과 근교 여행을 섞어 짜기도 좋아요.</p>
+          <p>또 눈축제, 오타루, 조잔케이 온천, 비에이·후라노 같은 설경 코스를 한 번의 여행에 담기 쉬워요. 눈을 즐기고 싶은데 북유럽처럼 장거리 비행은 부담스럽다 싶을 때 특히 잘 맞아요.</p>
+        </div>
+        <div class="panel">
+          <div class="subtle-title">한눈에 보는 핵심 포인트</div>
+          <ul class="editorial-list">
+            <li>도심에서도 설경과 겨울 축제를 즐기기 좋아요.</li>
+            <li>짧은 비행시간 대비 겨울 분위기가 진하게 느껴져요.</li>
+            <li>방한 준비와 눈길 적응은 꼭 필요해요.</li>
+            <li>1~2월은 축제와 설경의 만족도가 특히 높아요.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="index">02 / THE SEASON</div>
+      <h2>❄️ 언제 떠나면 좋을까요?</h2>
+      <p>12월부터 2월까지는 월평균 기온이 영하예요. 눈이 쌓인 풍경을 안정적으로 보고 싶다면 1월과 2월이 가장 만족도가 높은 편이에요.</p>
+      <div class="weather-grid">
+        <div class="weather-item">
+          <b>12월</b>
+          <span class="num">−0.9°</span>
+          <small>최저 −4.0° · 최고 2.0°</small>
+          <div class="bar"><b style="width:82.5%"></b></div>
+          <small>강설 113cm</small>
+        </div>
+        <div class="weather-item">
+          <b>1월</b>
+          <span class="num">−3.2°</span>
+          <small>최저 −6.4° · 최고 −0.4°</small>
+          <div class="bar"><b style="width:100%"></b></div>
+          <small>강설 137cm</small>
+        </div>
+        <div class="weather-item">
+          <b>2월</b>
+          <span class="num">−2.7°</span>
+          <small>최저 −6.2° · 최고 0.4°</small>
+          <div class="bar"><b style="width:84.7%"></b></div>
+          <small>강설 116cm</small>
+        </div>
+      </div>
+      <div class="season-note">
+        <div class="mini-note"><strong>12월</strong><br>크리스마스 분위기와 일루미네이션을 즐기기 좋아요.</div>
+        <div class="mini-note"><strong>1월</strong><br>설경과 겨울 놀이, 온천 여행의 균형이 좋아요.</div>
+        <div class="mini-note"><strong>2월</strong><br>눈축제 시즌이라 가장 화려하지만 성수기 변수도 커요.</div>
+      </div>
+      <p class="note">일본 기상청 1991~2020년 평년값 기준이에요. 실제 여행일의 예보는 별도로 확인해 주세요.</p>
+    </section>
+
+    <section>
+      <div class="index">03 / FESTIVAL CALENDAR</div>
+      <h2>겨울에만 만나는 축제와 풍경</h2>
+      <div class="panel event-list">
+        <div class="row">
+          <div class="date">11.20–12.25</div>
+          <div><span class="pill">2026</span><h3>뮌헨 크리스마스 마켓</h3><p>오도리 공원에서 겨울 먹거리와 장식품을 구경해요.</p></div>
+        </div>
+        <div class="row">
+          <div class="date">11.20–3.14</div>
+          <div><span class="pill">2026–2027</span><h3>화이트 일루미네이션</h3><p>도심 곳곳을 밝히는 겨울 조명 행사예요. 장소마다 종료일이 달라요.</p></div>
+        </div>
+        <div class="row">
+          <div class="date">1.30–2.23</div>
+          <div><span class="pill">2027</span><h3>시코쓰호 얼음축제</h3><p>지토세 근교에서 얼음 작품을 만나는 겨울 행사예요.</p></div>
+        </div>
+        <div class="row">
+          <div class="date">2.4–2.11</div>
+          <div><span class="pill">2027</span><h3>삿포로 눈축제</h3><p>오도리의 대형 눈 조각, 스스키노의 얼음 조각, 쓰도무의 눈놀이를 함께 즐겨요.</p></div>
+        </div>
+        <div class="row">
+          <div class="date">2.6–2.13</div>
+          <div><span class="pill">2027</span><h3>오타루 눈빛거리 축제</h3><p>눈과 촛불이 어우러진 운하 주변 분위기가 정말 예뻐요.</p></div>
+        </div>
+      </div>
+      <div class="quote" style="margin-top:14px"><strong>💜 일정 팁</strong><br>2027년 2월 6~11일은 삿포로 눈축제와 오타루 눈빛거리 축제가 겹쳐요. 축제 분위기를 진하게 느끼고 싶다면 이 시기를 우선 검토해 보세요.</div>
+    </section>
+
+    <section>
+      <div class="index">04 / PROS & CONS</div>
+      <h2>좋은 점도, 불편한 점도 함께 볼게요</h2>
+      <div class="goodbad">
+        <div class="panel">
+          <h3>좋아요 +</h3>
+          <ul>
+            <li>도심에서도 쉽게 만나는 설경이 예뻐요.</li>
+            <li>눈 축제, 온천, 미식 여행을 한 번에 담기 좋아요.</li>
+            <li>비행시간이 짧고 시차가 없어 부담이 적어요.</li>
+            <li>삿포로역~오도리 일대는 지하로 이동하기 편해요.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>주의해요 −</h3>
+          <ul>
+            <li>폭설이 심한 날은 항공·철도 지연 가능성이 있어요.</li>
+            <li>빙판길에 익숙하지 않다면 걷는 속도를 줄여야 해요.</li>
+            <li>연말과 축제 시즌에는 숙박비가 오를 수 있어요.</li>
+            <li>방한용품이 늘어나서 짐이 생각보다 많아져요.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="index">05 / WHERE TO GO</div>
+      <h2>어디에서 겨울을 즐기면 좋을까요?</h2>
+      <div class="split place-list">
+        <div class="panel">
+          <div class="info-row"><div class="date">도심</div><div><strong>오도리 공원 🌨️</strong>눈 축제와 조명 행사, 도심 산책을 즐기는 중심지예요.</div></div>
+          <div class="info-row"><div class="date">야경</div><div><strong>모이와야마 🌃</strong>정상에서는 삿포로의 겨울 야경을 감상할 수 있어요. 로프웨이·미니 케이블카 왕복 성인 2,100엔이에요.</div></div>
+          <div class="info-row"><div class="date">실내</div><div><strong>시로이 고이비토 파크 🍫</strong>추운 날 실내에서 쉬어가기 좋은 초콜릿 테마 공간이에요.</div></div>
+        </div>
+        <div class="panel">
+          <div class="info-row"><div class="date">근교</div><div><strong>오타루 운하 🕯️</strong>운하, 디저트, 유리 공예를 함께 즐기기 좋은 항구 도시예요.</div></div>
+          <div class="info-row"><div class="date">온천</div><div><strong>조잔케이 ♨️</strong>설경과 노천탕을 즐기기 좋은 온천 마을이에요.</div></div>
+          <div class="info-row"><div class="date">설원</div><div><strong>비에이·후라노 ⛄</strong>넓은 설원 풍경이 매력적이에요. 눈길 운전이 부담스럽다면 투어나 철도를 검토해요.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="index">06 / WHAT TO EAT</div>
+      <h2>추운 날 더 맛있는 삿포로 먹거리</h2>
+      <div class="panel">
+        <div class="info-row"><div class="date">🍜</div><div><strong>미소라멘</strong>진한 된장 국물 덕분에 추운 날 특히 만족도가 높아요.</div></div>
+        <div class="info-row"><div class="date">🍛</div><div><strong>수프카레</strong>채소와 고기를 듬뿍 넣은 향신료 풍미의 국물 요리예요.</div></div>
+        <div class="info-row"><div class="date">🥩</div><div><strong>징기스칸</strong>양고기와 채소를 구워 먹는 홋카이도식 향토 음식이에요.</div></div>
+        <div class="info-row"><div class="date">🦀</div><div><strong>해산물 덮밥</strong>니조시장 등에서 가격과 구성을 비교해 보고 고르는 재미가 있어요.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="index">07 / STAY & MOVE</div>
+      <h2>숙소와 이동은 이렇게 준비해요</h2>
+      <div class="split">
+        <div class="panel">
+          <h3>숙소 추천 지역</h3>
+          <ul class="editorial-list">
+            <li><strong>삿포로역</strong> · 공항과 근교 이동이 편해요.</li>
+            <li><strong>오도리</strong> · 관광 중심으로 움직이기 좋아요.</li>
+            <li><strong>스스키노</strong> · 미식과 야간 분위기를 즐기기 좋아요.</li>
+          </ul>
+          <div class="quote" style="margin-top:14px">삿포로역과 오도리 일대는 지하보행공간 치카호로 연결돼요. 눈이 많이 오는 날 이동 동선을 줄이기 좋아요.</div>
+        </div>
+        <div class="panel">
+          <h3>교통비 한눈에 보기</h3>
+          <div class="cost"><span>신치토세공항 → 삿포로 JR 편도</span><strong>1,230엔</strong></div>
+          <div class="cost"><span>삿포로 → 오타루 JR 편도</span><strong>800엔</strong></div>
+          <div class="cost"><span>시내 지하철 성인 편도</span><strong>210~380엔</strong></div>
+          <div class="cost"><span>주말·공휴일 지하철 1일권</span><strong>520엔</strong></div>
+          <p class="note">공항 JR은 특별쾌속 최단 33분, 쾌속 최단 37분이에요. 지정석은 별도예요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="index">08 / BUDGET</div>
+      <h2>💳 3박 4일, 얼마나 들까요?</h2>
+      <div class="budget-summary"><small>성인 1인 · 대중교통 이용 기준</small><span class="num">64~225만원</span></div>
+      <p>겨울 삿포로는 크리스마스와 연말연시, 눈축제 기간에 항공권과 숙박비가 크게 오를 수 있어요. 특히 2027년 눈축제는 한국의 설 연휴와도 겹치기 때문에 미리 가격을 비교해 보세요!</p>
+      <p>인천 직항 왕복, 성인 2명이 숙소 한 객실을 함께 사용하는 기준으로 넉넉하게 계획한 1인 여행 예산이에요. 환율, 예약 시점, 숙소 등급, 식사와 근교 여행 방식에 따라 달라져요.</p>
+      <div class="cost"><span>✈️ 왕복 항공권</span><strong>30~100만원</strong></div>
+      <div class="cost"><span>🛏️ 숙박 3박 (1인 부담, 숙박세 고려)</span><strong>15~60만원</strong></div>
+      <div class="cost"><span>🍜 식비·간식</span><strong>10~30만원</strong></div>
+      <div class="cost"><span>🚆 공항·시내·근교 대중교통</span><strong>4~10만원</strong></div>
+      <div class="cost"><span>🎟️ 관광·입장료·투어</span><strong>3~20만원</strong></div>
+      <div class="cost"><span>📱 보험·통신</span><strong>2~5만원</strong></div>
+      <p class="note">항목별 계획용 예산을 합산한 범위이며 실제 평균이나 예약 견적은 아니에요. 성수기에는 이 범위를 넘을 수도 있어요. 쇼핑, 국내 공항 이동, 별도 위탁수하물, 스키 장비·리프트권은 별도예요.</p>
+      <h3 style="margin-top:26px">여행 스타일에 따라 준비해요</h3>
+      <div class="budget-styles"><div><small>알뜰하게</small><strong>65~90만원</strong><p>특가 항공권, 가성비 숙소, 대중교통</p></div><div><small>여유롭게</small><strong>90~150만원</strong><p>시내 호텔, 맛집, 근교 여행</p></div><div><small>성수기·프리미엄</small><strong>150~225만원 이상</strong><p>연말·눈축제, 좋은 숙소, 유료 체험</p></div></div>
+      <p class="note">여행 스타일별 금액은 위 예산 범위를 나눈 계획 예시이며 시즌별 실제 평균 가격은 아니에요.</p>
+      <h3 style="margin-top:26px">🚗 렌터카를 이용한다면?</h3>
+      <p>비에이·후라노 등 여러 지역을 방문할 때 렌터카를 고려할 수 있어요. 다만 겨울에는 차량 대여료 외에도 보험과 면책 보장, 겨울 타이어, 4WD 옵션, 주유비, 고속도로 통행료, 주차비까지 확인해야 해요.</p>
+      <div class="softbox"><strong>렌터카 예산 예시 · 3일 이용 / 성인 2인 공유</strong><div class="cost"><span>차량 대여 및 보험·옵션</span><strong>25~60만원</strong></div><div class="cost"><span>주유·통행료·주차</span><strong>5~20만원</strong></div><div class="cost"><span>차량 1대 전체</span><strong>30~80만원</strong></div><div class="cost"><span>1인 부담</span><strong>15~40만원</strong></div><p class="note">예약 견적이 아닌 여유 예산 예시예요. 기존 대중교통비를 렌터카 비용으로 대체한다면 전체 1인 예산은 75~255만원이에요. 별도로 철도나 버스를 이용하면 그 비용도 더해 주세요.</p></div>
+      <p>눈길 운전에 익숙하지 않다면 렌터카보다 철도·버스·현지 투어를 이용하는 편이 안전해요. 겨울 타이어의 장착 여부와 추가 요금은 업체별로 확인하세요.</p>
+      <h3 style="margin-top:26px">🏨 숙박세도 확인하세요</h3>
+      <p>2026년 4월 1일부터 삿포로시와 홋카이도의 숙박세가 적용돼요. 숙박요금에 따라 1인 1박당 합계 300~1,000엔이 부과되니 예약 금액에 포함되어 있는지 확인하세요.</p>
+    </section>
+
+    <section>
+      <div class="index">09 / PACK SMART</div>
+      <h2>겨울 삿포로, 이것만은 꼭 기억해요</h2>
+      <div class="panel">
+        <div class="info-row"><div class="date">🥾</div><div><strong>방수 신발</strong>밑창 홈이 깊은 신발과 따뜻한 양말을 챙기면 좋아요.</div></div>
+        <div class="info-row"><div class="date">🧣</div><div><strong>여러 겹 입기</strong>보온 내의, 중간층, 방풍 외투 순으로 입으면 체온 조절이 편해요.</div></div>
+        <div class="info-row"><div class="date">🚆</div><div><strong>폭설 대비</strong>귀국일에는 공항 이동 시간을 넉넉하게 잡는 편이 안전해요.</div></div>
+        <div class="info-row"><div class="date">🚗</div><div><strong>렌터카는 신중하게</strong>눈길 운전에 익숙하지 않다면 철도·버스·투어가 더 편해요.</div></div>
+        <div class="info-row"><div class="date">🧾</div><div><strong>여행자보험 확인</strong>질병·상해, 항공 지연, 겨울 스포츠 보장 여부를 확인해요.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="index">10 / SAMPLE PLAN</div>
+      <h2>3박 4일 일정 예시</h2>
+      <div class="panel">
+        <div class="day-row"><div class="date">DAY 1</div><div><strong>도심 적응</strong><br>공항 이동, 체크인, 오도리 또는 스스키노 산책.</div></div>
+        <div class="day-row"><div class="date">DAY 2</div><div><strong>삿포로 즐기기</strong><br>니조시장, 시로이 고이비토 파크 또는 눈축제를 즐겨요.</div></div>
+        <div class="day-row"><div class="date">DAY 3</div><div><strong>근교 하루</strong><br>오타루 또는 조잔케이 중 한 곳을 여유롭게 다녀와요.</div></div>
+        <div class="day-row"><div class="date">DAY 4</div><div><strong>귀국</strong><br>항공편 시간에 맞춰 공항으로 이동해요.</div></div>
+      </div>
+      <p class="note">날씨와 항공편에 따라 유연하게 조정하는 여행 예시예요.</p>
+    </section>
+
+    <section class="sources">
+      <div class="index">REFERENCES</div>
+      <h2>참고한 공식 안내와 가격 자료</h2>
+      <ol>
+        <li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47412&amp;prec_no=14&amp;view=p1s">일본 기상청 삿포로 월별 평년값</a></li>
+        <li><a href="https://www.sapporo.travel/ko/spot/feature/winter/">삿포로 관광 공식 겨울 특집·행사 일정</a></li>
+        <li><a href="https://www.sapporo.travel/ko/event/event-list/sapporo_snow_festival/">2027 삿포로 눈축제 공식 관광 안내</a></li>
+        <li><a href="https://visit.sapporo.travel/ko/seasons/winter/">Visit Sapporo 겨울 체험·음식</a></li>
+        <li><a href="https://www.jrhokkaido.co.jp/airport/">JR 홋카이도 공항 열차</a> / <a href="https://www.jrhokkaido.co.jp/global/korean/ticket/regular/">일반 운임</a></li>
+        <li><a href="https://www.city.sapporo.jp/st/s109/23572.html">삿포로 지하철 운임</a> / <a href="https://www.city.sapporo.jp/st/s107/77494.html">승차권 안내</a></li>
+        <li><a href="https://www.sapporo.travel/spot/facility/mount_moiwayama/">모이와야마 공식 관광 안내</a></li>
+        <li><a href="https://www.sapporo.travel/ko/spot/facility/chikaho/">치카호 지하보행공간</a></li>
+        <li><a href="https://www.visit-hokkaido.jp/kr/feature/detail_400.html">홋카이도 관광청 교통·겨울 운전</a></li>
+        <li><a href="https://visit.sapporo.travel/ko/discover/cuisine/">삿포로 공식 미식 안내</a></li>
+        <li><a href="https://flights.stubbyplanner.com/to/sapporo">스투비플래너 항공권 검색</a> / <a href="https://www.expedia.co.kr/en/Sapporo-Hotels.d6054145.Travel-Guide-Hotels?equalTargetTab=tab-1">익스피디아 숙박 검색</a> / <a href="https://hotel.stubbyplanner.com/sapporo/2027-01">비행시간 참고</a></li>
+      <li><a href="https://www.city.sapporo.jp/s024/199049.html">삿포로시 공식 숙박세 안내</a></li><li><a href="https://www.toyotarentacar.net/rental/type/">토요타 렌터리스 삿포로 공식 차종별 요금 및 시즌 요금</a></li><li><a href="https://kr.trip.com/blog/sapporo-winter-travel/">트립닷컴 겨울 삿포로 여행 비용 참고</a></li></ol>
+    </section>
+
+    <div class="footer">눈처럼 포근한 여행의 기억, 트라이플랜과 함께 준비해요.</div>
+  </article>
+</main>
+</body>
+</html>
